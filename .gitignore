@@ -1,0 +1,24 @@
+# Окружение и кэши
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.idea/
+CLAUDE_old.md
+
+# Результаты. В репозиторий идут только сводки (csv/png/txt). Папки запусков BenchMARL
+# (чекпоинты .pt, логи), логи процессов и GIF промежуточных проверок не храним.
+results/*/runs/
+results/*/*/
+results/**/*.pt
+results/**/*.err
+results/**/*.out
+results/**/*.log
+results/*.err
+results/*.gif
+results/*/*.gif
+results/videos/*.mp4
