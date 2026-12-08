@@ -1,0 +1,7 @@
+# Задача speaker_listener: marl.scenarios.SpeakerListenerScenario (VMAS, цель в каждой среде своя).
+# Всегда 2 агента, встроенная связь.
+env: {}
+comm: builtin
+frames: 5_040_000 # предварительно, уточняется на этапах 3 и 8
+metrics:
+  success_threshold: 0.075  # радиус слушающего VMAS simple_speaker_listener

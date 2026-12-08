@@ -1,0 +1,34 @@
+# Сетка экспериментов (раздел 9 ТЗ). experiments/run_grid.py --grid configs/grid.yaml --profile full|smoke
+# frames: null — бюджет из configs/tasks/<task>.yaml (окончательно утверждается на этапе 8).
+experiments:
+  E1:  # кооперация, связь, масштаб
+    task: spread
+    algos: [ippo, mappo]
+    n: [3, 5, 7]
+    comm: [none, learned]
+  E2:  # конкуренция, масштаб
+    task: tag
+    algos: [ippo, mappo]
+    n: [3, 5, 7]
+    comm: [none]
+# E3 (speaker_listener) и E4 (reference) исключены из сетки и отчёта решением пользователя 2026-12-08:
+# работаем только со spread (и tag). Код задач остаётся (marl.tasks, тесты), в экспериментах не обучается.
+
+# Режимы итоговой оценки (100 эпизодов) по режиму связи.
+eval_modes:
+  none: [intact]
+  learned: [intact, random, zero]
+  builtin: [intact, random]
+
+profiles:
+  full:
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    frames: null
+    runs_dir: results/runs
+    overrides: []
+  smoke:  # весь конвейер за минуты: только N = 3, сиды 0–1, маленький бюджет
+    seeds: [0, 1]
+    n: [3]
+    frames: 120_000
+    runs_dir: results/smoke/runs
+    overrides: [evaluation_interval=60000]

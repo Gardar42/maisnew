@@ -1,0 +1,30 @@
+﻿.\.venv\Scripts\python.exe : C:\Projects\maisnew\.venv\Lib\site-packages\torchrl\collectors\_base.py:1045: DeprecationW
+arning: SyncDataCollector has been deprecated and will be removed in v0.13. Please use Collector instead.
+At line:1 char:336
++ ... ts\maisnew; .\.venv\Scripts\python.exe -W ignore experiments\sanity.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Projects\mai...lector instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+
+Reloaded experiment ippo_spread_mlp__093407c1_26_12_07-00_42_07 from C:\Projects\maisnew\results\sanity\runs\spread_ippo_n3_none_s0\ippo_spread_mlp__093407c1_26_12_07-00_42_07\checkpoints\checkpoint_5040000.pt.
+
+Reloaded experiment mappo_spread_mlp__7e3b576e_26_12_07-00_42_07 from C:\Projects\maisnew\results\sanity\runs\spread_mappo_n3_none_s0\mappo_spread_mlp__7e3b576e_26_12_07-00_42_07\checkpoints\checkpoint_5040000.pt.
+
+Reloaded experiment ippo_speaker_listener_mlp__41859ddb_26_12_07-00_42_07 from C:\Projects\maisnew\results\sanity\runs\speaker_listener_ippo_n2_builtin_s0\ippo_speaker_listener_mlp__41859ddb_26_12_07-00_42_07\checkpoints\checkpoint_5040000.pt.
+
+Reloaded experiment mappo_speaker_listener_mlp__b624e2b3_26_12_07-00_42_07 from C:\Projects\maisnew\results\sanity\runs\speaker_listener_mappo_n2_builtin_s0\mappo_speaker_listener_mlp__b624e2b3_26_12_07-00_42_07\checkpoints\checkpoint_5040000.pt.
+            task             policy  team_return  mean_min_dist  coverage  collisions  final_dist  center_final_dist  center_team_return  gain_total  gain_last  late_share    frames  wall_time_s
+       spread_n3             random     -580.871          1.929     0.053        1.07         NaN                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+       spread_n3          heuristic     -119.593          0.341     1.000        8.66         NaN                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+       spread_n5             random    -1253.933          2.490     0.048        4.45         NaN                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+       spread_n5          heuristic     -300.454          0.461     0.994       35.05         NaN                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+       spread_n7             random    -2074.903          2.942     0.089        7.85         NaN                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+       spread_n7          heuristic     -547.216          0.569     0.989       74.54         NaN                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+speaker_listener             random     -224.831            NaN       NaN         NaN       1.179              0.605            -121.029         NaN        NaN         NaN       NaN          NaN
+speaker_listener listener_at_center     -121.029            NaN       NaN         NaN       0.605                NaN                 NaN         NaN        NaN         NaN       NaN          NaN
+       spread_n3               ippo     -519.537          1.570     0.100       24.30         NaN                NaN                 NaN     658.874     10.362       0.016 5040000.0      550.690
+       spread_n3              mappo     -373.412          1.243     0.203        0.33         NaN                NaN                 NaN     786.818     24.747       0.031 5040000.0      531.335
+speaker_listener               ippo     -128.532            NaN       NaN         NaN       0.606                NaN                 NaN     161.480      0.444       0.003 5040000.0      632.314
+speaker_listener              mappo     -213.488            NaN       NaN         NaN       1.115                NaN                 NaN      87.668     -6.981      -0.080 5040000.0      629.382

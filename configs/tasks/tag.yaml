@@ -1,0 +1,6 @@
+# Задача tag: сценарий VMAS simple_tag; n -> num_adversaries (число хищников).
+# Остальное (num_good_agents=1, num_landmarks=2, ...) — из конфига BenchMARL.
+env:
+  n: 3
+comm: none
+frames: 5_040_000 # предварительно, уточняется на этапе 8

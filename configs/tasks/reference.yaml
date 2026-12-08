@@ -1,0 +1,5 @@
+# Задача reference: marl.scenarios.ReferenceScenario (VMAS, цели в каждой среде свои).
+# Всегда 2 агента, двусторонняя встроенная связь.
+env: {}
+comm: builtin
+frames: 5_040_000 # предварительно, уточняется на этапе 8
