@@ -10,15 +10,21 @@ build/
 .idea/
 CLAUDE_old.md
 
-# Результаты. В репозиторий идут только сводки (csv/png/txt). Папки запусков BenchMARL
-# (чекпоинты .pt, логи), логи процессов и GIF промежуточных проверок не храним.
-results/*/runs/
+# Результаты. В репозиторий идут сводки (csv/png/txt), скрипты проверок, модели для демо и GIF для README.
+# Папки запусков BenchMARL (чекпоинты, логи), логи процессов и GIF промежуточных проверок не храним.
+results/runs/
+results/smoke/
 results/*/*/
+!results/demo_models/*/
+!results/pilot/figures/
+!results/pilot/summary/
 results/**/*.pt
+!results/demo_models/**/*.pt
 results/**/*.err
 results/**/*.out
 results/**/*.log
 results/*.err
 results/*.gif
 results/*/*.gif
+!results/videos/*.gif
 results/videos/*.mp4

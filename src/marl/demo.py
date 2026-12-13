@@ -6,6 +6,9 @@
     python -m marl.demo --task spread --algo mappo --n 5 --comm learned \
         [--episodes 3] [--gif results/videos/x.gif] [--no-window] [--show-messages]
 
+Метрики одного эпизода сильно зависят от начальной расстановки; сравнивать демо с итоговой
+оценкой можно только по многим эпизодам (``--episodes 100 --no-window`` печатает среднее).
+
 Модель берётся из ``results/demo_models/<task>_<algo>_n<N>_<comm>/``
 (``experiments/export_demo_models.py``) или из ``--checkpoint``.
 """
@@ -151,7 +154,9 @@ def resolve_model(args: argparse.Namespace) -> Path | None:
         return None
 
 
-def play_episode(exp: Any, task: Any, seed: int, size: int, label: str) -> tuple[list, dict, list]:
+def play_episode(
+    exp: Any, task: Any, seed: int, size: int, label: str, render: bool = True
+) -> tuple[list, dict, list]:
     """Прогоняет один эпизод детерминированной политикой и рисует кадры.
 
     Args:
@@ -160,6 +165,7 @@ def play_episode(exp: Any, task: Any, seed: int, size: int, label: str) -> tuple
         seed: сид среды.
         size: размер кадра.
         label: подпись в заголовке кадров.
+        render: рисовать кадры (``False`` — только метрики, для проверки на многих эпизодах).
 
     Returns:
         Кадры, метрики эпизода (числа), символы сообщений по шагам.
@@ -176,17 +182,43 @@ def play_episode(exp: Any, task: Any, seed: int, size: int, label: str) -> tuple
     steps, messages = [], []
     with torch.no_grad(), set_exploration_type(ExplorationType.DETERMINISTIC):
         td = env.reset()
-        frames = [render_frame(sc.world, 0, f"{label}, шаг 0", size, sc)]
+        frames = [render_frame(sc.world, 0, f"{label}, шаг 0", size, sc)] if render else []
         for t in range(task.max_steps(env)):
             td = env.step(exp.policy(td))
             steps.append(td.select("next"))
             msgs = message_symbols(sc.world)
             messages.append(msgs)
-            frames.append(render_frame(sc.world, 0, f"{label}, шаг {t + 1}", size, sc, msgs))
+            if render:
+                frames.append(render_frame(sc.world, 0, f"{label}, шаг {t + 1}", size, sc, msgs))
             td = step_mdp(td)
     env.close()
     metrics = episode_metrics(task.task, torch.stack(steps, dim=1), **load_thresholds(task.task))
     return frames, {k: float(v[0]) for k, v in metrics.items()}, messages
+
+
+def load_demo(ckpt: Path, spec: Any, eval_comm: str = "intact") -> tuple[Any, Any]:
+    """Загружает эксперимент из чекпоинта и задачу, на которой играет демо.
+
+    Тот же путь, что у итоговой оценки (``marl.evaluate``): веса на CPU, задача из
+    сохранённого эксперимента, режим абляции ``eval_comm``.
+
+    Args:
+        ckpt: файл чекпоинта ``.pt``.
+        spec: ``RunSpec`` конфигурации (нужен для моделей встроенной задачи BenchMARL).
+        eval_comm: режим абляции связи.
+
+    Returns:
+        Эксперимент с загруженными весами и задача.
+    """
+    from marl.config import build_task
+    from marl.evaluate import load_experiment, task_with_mode
+    from marl.tasks import MarlVmasTask
+
+    exp = load_experiment(ckpt.parent.parent.parent, ckpt)
+    # Модель встроенной задачи BenchMARL (пробы этапа 3e) играет на нашей задаче с тем же
+    # сценарием VMAS: раскладка наблюдений та же, ключ state политика не читает.
+    base = exp.task if isinstance(exp.task, MarlVmasTask) else build_task(spec)
+    return exp, task_with_mode(base, eval_comm)
 
 
 def show_window(frames: list[np.ndarray], title: str) -> None:
@@ -223,7 +255,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--checkpoint", type=Path, default=None, help="файл .pt или папка запуска")
     p.add_argument("--eval-comm", default="intact", help="абляция связи: intact|random|zero")
     p.add_argument("--gif", type=Path, default=None, help="сохранить GIF")
-    p.add_argument("--no-window", action="store_true", help="не показывать окно")
+    p.add_argument("--no-window", action="store_true",
+                   help="не показывать окно (без --gif — только метрики эпизодов)")  # fmt: skip
     p.add_argument("--show-messages", action="store_true", help="печатать символы по шагам")
     p.add_argument("--size", type=int, default=400, help="размер кадра, пикс.")
     return p
@@ -232,7 +265,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     """Точка входа CLI; возвращает код завершения."""
     args = build_parser().parse_args(argv)
-    from marl.config import build_run_spec, build_task
+    from marl.config import build_run_spec
 
     spec = build_run_spec(args.task, args.algo, 0, args.n, args.comm)
     args.config_id = make_config_id(spec.task, spec.algo, spec.n, spec.comm)
@@ -248,26 +281,19 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
-    if args.no_window and args.gif is None:
-        print("--no-window без --gif: нечего показывать и сохранять", file=sys.stderr)
-        return 2
-
-    from marl.evaluate import load_experiment, task_with_mode
-
     torch.set_num_threads(1)
-    exp = load_experiment(ckpt.parent.parent.parent, ckpt)
-    from marl.tasks import MarlVmasTask
-
-    # Модель встроенной задачи BenchMARL (пробы этапа 3e) играет на нашей задаче с тем же
-    # сценарием VMAS: раскладка наблюдений та же, ключ state политика не читает.
-    base = exp.task if isinstance(exp.task, MarlVmasTask) else build_task(spec)
-    task = task_with_mode(base, args.eval_comm)
+    exp, task = load_demo(ckpt, spec, args.eval_comm)
     print(f"Модель: {ckpt} ({int(exp.total_frames)} кадров обучения)")
+    render = not args.no_window or args.gif is not None  # --no-window без --gif — только метрики
     all_frames: list[np.ndarray] = []
+    all_metrics: list[dict[str, float]] = []
     for e in range(args.episodes):
         label = f"{args.config_id} · эп. {e + 1}"
-        frames, metrics, messages = play_episode(exp, task, args.seed + e, args.size, label)
+        frames, metrics, messages = play_episode(
+            exp, task, args.seed + e, args.size, label, render=render
+        )
         all_frames += frames
+        all_metrics.append(metrics)
         print(f"Эпизод {e + 1}: " + ", ".join(f"{k}={v:.3f}" for k, v in metrics.items()))
         if args.show_messages:
             if not messages or not messages[0]:
@@ -276,6 +302,10 @@ def main(argv: list[str] | None = None) -> int:
                 if msgs:
                     text = " ".join(f"a{i}:{'-' if s is None else s}" for i, s in msgs.items())
                     print(f"  шаг {t + 1:3d}: {text}")
+    if args.episodes > 1:
+        mean = {k: float(np.mean([m[k] for m in all_metrics])) for k in all_metrics[0]}
+        print(f"Среднее по {args.episodes} эпизодам: "
+              + ", ".join(f"{k}={v:.3f}" for k, v in mean.items()))  # fmt: skip
     if args.gif is not None:
         import imageio.v2 as imageio
 

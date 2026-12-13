@@ -55,3 +55,26 @@ def test_missing_model_message(tmp_path, monkeypatch, capsys):
     assert main(["--task", "tag", "--algo", "ippo", "--n", "5", "--no-window"]) == 1
     err = capsys.readouterr().err
     assert "python -m marl.train --task tag --algo ippo --n 5 --comm none" in err
+
+
+def test_demo_path_matches_evaluation(tmp_path):
+    """Демо-путь и оценочный путь на одной модели и одних сидах дают одинаковые метрики."""
+    from marl.config import build_run_spec, load_thresholds, parse_overrides
+    from marl.demo import load_demo, play_episode
+    from marl.evaluate import rollout
+    from marl.metrics import episode_metrics
+    from marl.train import train
+    from marl.utils import find_checkpoint
+
+    tiny = ["on_policy_n_envs_per_worker=2", "on_policy_collected_frames_per_batch=200",
+            "on_policy_minibatch_size=100", "on_policy_n_minibatch_iters=1",
+            "evaluation_interval=200", "evaluation_episodes=2", "train_device=cpu"]  # fmt: skip
+    spec = build_run_spec("spread", "ippo", seed=0, n=3, frames=200)
+    run_dir = train(spec, tmp_path, parse_overrides(tiny))
+    exp, task = load_demo(find_checkpoint(run_dir), spec)
+    thresholds = load_thresholds("spread")
+    for seed in (20_000, 20_001):
+        demo_metrics = play_episode(exp, task, seed, 100, "", render=False)[1]
+        ev = episode_metrics("spread", rollout(task, exp.policy, 1, seed), **thresholds)
+        for name, value in demo_metrics.items():
+            assert value == pytest.approx(float(ev[name][0]), abs=1e-5), name

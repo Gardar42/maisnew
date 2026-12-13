@@ -60,12 +60,12 @@ def test_invalid_comm_rejected():
 # --------------------------------------------------------------------- тест 9: сетка
 
 
-def test_grid_full_180_and_shards():
+def test_grid_full_160_and_shards():
     grid = load_yaml(CONFIG_DIR / "grid.yaml")
     jobs = run_grid.build_jobs(grid, "full")
-    assert len(jobs) == 180  # E1 120 + E2 60 (speaker_listener и reference исключены)
-    assert len({j.run_id for j in jobs}) == 180
-    assert {j.task for j in jobs} == {"spread", "tag"}
+    assert len(jobs) == 160  # spread 60 + spread learned 20 + tag 60 + speaker_listener 20
+    assert len({j.run_id for j in jobs}) == 160
+    assert {j.task for j in jobs} == {"spread", "tag", "speaker_listener"}
     shards = [run_grid.shard(jobs, f"{i}/3") for i in range(3)]
     ids = [{j.run_id for j in s} for s in shards]
     assert not (ids[0] & ids[1] or ids[0] & ids[2] or ids[1] & ids[2])
@@ -76,9 +76,10 @@ def test_grid_full_180_and_shards():
 
 def test_grid_smoke_profile_and_dry_run(capsys):
     jobs = run_grid.build_jobs(load_yaml(CONFIG_DIR / "grid.yaml"), "smoke")
-    assert {j.n for j in jobs} == {3} and {j.seed for j in jobs} == {0, 1}
+    assert {j.n for j in jobs if j.task != "speaker_listener"} == {3}
+    assert {j.seed for j in jobs} == {0, 1}
     run_grid.main(["--profile", "full", "--dry-run", "--shard", "1/3"])
-    assert "60" in capsys.readouterr().out  # 180 запусков, шард 1/3 — индексы 1, 4, ..., 178
+    assert "запусков 53" in capsys.readouterr().out  # 160 запусков, шард 1/3 — 1, 4, ..., 157
 
 
 # --------------------------------------------------------------------- тест 10: обучение

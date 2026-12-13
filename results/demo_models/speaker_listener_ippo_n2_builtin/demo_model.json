@@ -1,0 +1,7 @@
+{
+  "config": "speaker_listener_ippo_n2_builtin",
+  "seed": 0,
+  "source_run": "results\\stage3i\\runs\\speaker_listener_ippo_n2_builtin_s0",
+  "checkpoint": "checkpoint_20040000.pt",
+  "note": "пилотный прогон этапа 3i (один сид), до полной сетки"
+}

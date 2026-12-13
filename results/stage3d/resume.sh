@@ -1,7 +1,7 @@
 #!/bin/bash
 # Продолжение этапа 3d после остановки 2026-12-07 ~21:10: spread — с чекпоинта 13.86 млн до 30 млн;
 # speaker_listener — заново (старые папки переименованы в *_stopped), 20 млн, с чекпоинтами.
-cd /c/Projects/maisnew
+cd "$(dirname "$0")/../.."  # корень репозитория
 PY=.venv/Scripts/python.exe
 D=results/stage3d
 for run in spread_ippo_n3_none_s1 spread_ippo_n3_none_s2 spread_mappo_n3_none_s1 \

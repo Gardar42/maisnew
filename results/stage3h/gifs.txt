@@ -1,0 +1,16 @@
+ippo n3: Эпизод 1: team_return=-187.336, coverage=0.667, mean_min_dist=0.511, collisions=17.000
+ippo n3: Эпизод 2: team_return=-145.572, coverage=0.667, mean_min_dist=0.485, collisions=0.000
+ippo n3: Среднее по 2 эпизодам: team_return=-166.454, coverage=0.667, mean_min_dist=0.498, collisions=8.500
+ippo n3: GIF: results\stage3h\spread_ippo_n3_learned_s0.gif (202 кадров)
+mappo n3: Эпизод 1: team_return=-150.452, coverage=1.000, mean_min_dist=0.482, collisions=3.000
+mappo n3: Эпизод 2: team_return=-104.474, coverage=1.000, mean_min_dist=0.348, collisions=0.000
+mappo n3: Среднее по 2 эпизодам: team_return=-127.463, coverage=1.000, mean_min_dist=0.415, collisions=1.500
+mappo n3: GIF: results\stage3h\spread_mappo_n3_learned_s0.gif (202 кадров)
+ippo n4: Эпизод 1: team_return=-452.217, coverage=0.250, mean_min_dist=0.866, collisions=53.000
+ippo n4: Эпизод 2: team_return=-392.584, coverage=0.250, mean_min_dist=0.961, collisions=4.000
+ippo n4: Среднее по 2 эпизодам: team_return=-422.401, coverage=0.250, mean_min_dist=0.914, collisions=28.500
+ippo n4: GIF: results\stage3h\spread_ippo_n4_learned_s0.gif (202 кадров)
+mappo n4: Эпизод 1: team_return=-495.129, coverage=0.750, mean_min_dist=1.003, collisions=47.000
+mappo n4: Эпизод 2: team_return=-482.442, coverage=1.000, mean_min_dist=1.186, collisions=4.000
+mappo n4: Среднее по 2 эпизодам: team_return=-488.785, coverage=0.875, mean_min_dist=1.094, collisions=25.500
+mappo n4: GIF: results\stage3h\spread_mappo_n4_learned_s0.gif (202 кадров)

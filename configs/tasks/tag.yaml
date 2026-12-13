@@ -3,4 +3,4 @@
 env:
   n: 3
 comm: none
-frames: 5_040_000 # предварительно, уточняется на этапе 8
+frames: 5_040_000 # бюджет одиночного запуска marl.train без --frames; бюджеты сетки — configs/grid.yaml

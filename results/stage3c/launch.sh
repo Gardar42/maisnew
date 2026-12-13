@@ -1,6 +1,6 @@
 #!/bin/bash
 # Этап 3c: проба entropy_coef 0.03 / 0.05 (одинаково для IPPO и MAPPO), сид 0.
-cd /c/Projects/maisnew
+cd "$(dirname "$0")/../.."  # корень репозитория
 PY=.venv/Scripts/python.exe
 for ent in 0.03 0.05; do
   D=results/stage3c/ent$ent

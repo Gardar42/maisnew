@@ -1,18 +1,33 @@
 # Сетка экспериментов (раздел 9 ТЗ). experiments/run_grid.py --grid configs/grid.yaml --profile full|smoke
-# frames: null — бюджет из configs/tasks/<task>.yaml (окончательно утверждается на этапе 8).
+# frames — бюджет кадров эксперимента (одинаков для IPPO/MAPPO; может различаться между N и задачами —
+# каждая конфигурация учится до плато, dev_notes § 23); округляется вверх до кратного
+# evaluation_interval (60 тыс.): 10 млн -> 10.02 млн. frames профиля (smoke) важнее.
 experiments:
-  E1:  # кооперация, связь, масштаб
+  E1:  # кооперация, масштаб (без связи)
     task: spread
     algos: [ippo, mappo]
-    n: [3, 5, 7]
-    comm: [none, learned]
-  E2:  # конкуренция, масштаб
+    n: [2, 3, 4]
+    comm: [none]
+    frames: 12_000_000
+  E1c:  # кооперация, обучаемая связь — только N = 3
+    task: spread
+    algos: [ippo, mappo]
+    n: [3]
+    comm: [learned]
+    frames: 12_000_000
+  E2:  # конкуренция, масштаб (N — число хищников)
     task: tag
     algos: [ippo, mappo]
-    n: [3, 5, 7]
+    n: [2, 3, 4]
     comm: [none]
-# E3 (speaker_listener) и E4 (reference) исключены из сетки и отчёта решением пользователя 2026-12-08:
-# работаем только со spread (и tag). Код задач остаётся (marl.tasks, тесты), в экспериментах не обучается.
+    frames: 10_000_000
+  E3:  # говорящий–слушающий, встроенный канал (всегда 2 агента); включён по правилу этапа 3i (dev_notes § 23)
+    task: speaker_listener
+    algos: [ippo, mappo]
+    n: [2]
+    comm: [builtin]
+    frames: 10_000_000  # точка 95% по team_return (устойчиво, этап 3i): IPPO 10.02 млн, MAPPO 4.0 млн
+# reference в сетку не входит (решение пользователя 2026-12-08); код задачи остаётся.
 
 # Режимы итоговой оценки (100 эпизодов) по режиму связи.
 eval_modes:

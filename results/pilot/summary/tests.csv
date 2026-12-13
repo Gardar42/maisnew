@@ -1,0 +1,7 @@
+comparison,task,n,group,eval_comm,metric,mean_a,mean_b,n_a,n_b,p_value
+ippo_vs_mappo,spread,3,none,intact,collisions,4.585,3.165,2,2,0.3333333333333333
+ippo_vs_mappo,spread,3,none,intact,coverage,0.9616666685044766,0.9566666688024998,2,2,0.6666666666666666
+ippo_vs_mappo,spread,3,none,intact,mean_min_dist,0.45042958844453096,0.45020958624780183,2,2,1.0
+ippo_vs_mappo,spread,3,none,intact,sample_efficiency,1560000.0,1590000.0,2,2,1.0
+ippo_vs_mappo,spread,3,none,intact,team_return,-144.2988765525818,-141.39287462234495,2,2,1.0
+ippo_vs_mappo,spread,3,none,intact,wall_time_s,1543.334696173668,1536.1201940774918,2,2,0.3333333333333333

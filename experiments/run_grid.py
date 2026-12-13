@@ -56,6 +56,7 @@ def build_jobs(grid: dict[str, Any], profile: str) -> list[Job]:
     jobs = []
     for name, exp in grid["experiments"].items():
         ns = exp["n"]
+        frames = prof["frames"] if prof.get("frames") is not None else exp.get("frames")
         if "n" in prof and exp["task"] not in TWO_AGENT_TASKS:
             ns = [n for n in ns if n in prof["n"]]
         for algo in exp["algos"]:
@@ -63,9 +64,7 @@ def build_jobs(grid: dict[str, Any], profile: str) -> list[Job]:
                 for comm in exp["comm"]:
                     for seed in prof["seeds"]:
                         modes = tuple(grid["eval_modes"][comm])
-                        jobs.append(
-                            Job(name, exp["task"], algo, n, comm, seed, prof["frames"], modes)
-                        )
+                        jobs.append(Job(name, exp["task"], algo, n, comm, seed, frames, modes))
     return jobs
 
 

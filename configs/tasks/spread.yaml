@@ -2,9 +2,9 @@
 # n -> n_agents; прочие ключи — параметры сценария VMAS (имена как в benchmarl/conf/task/vmas/).
 # Не указанные параметры берутся из конфига BenchMARL, max_steps = 100 (marl.tasks.MAX_STEPS).
 env:
-  n: 3            # число агентов и ориентиров; в сетке 3, 5, 7 (переопределяется --n)
-comm: none        # none | learned (обучаемый канал, этап 4)
-# Бюджет кадров (одинаковый для IPPO/MAPPO и всех N); кратен evaluation_interval.
-frames: 5_040_000 # этап 3: 5 млн кадров (утверждено), округлено вверх до кратного 60 тыс.
+  n: 3            # число агентов и ориентиров; в сетке 2, 3, 4 (переопределяется --n)
+comm: none        # none | learned (обучаемый канал связи)
+# Бюджет кадров (одинаковый для IPPO/MAPPO), кратен evaluation_interval (60 тыс.).
+frames: 5_040_000 # бюджет одиночного запуска marl.train без --frames; бюджеты сетки — configs/grid.yaml
 metrics:
   cover_threshold: 0.15  # радиус агента VMAS simple_spread (dev_notes, разд. 11)

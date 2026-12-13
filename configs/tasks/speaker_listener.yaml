@@ -2,6 +2,6 @@
 # Всегда 2 агента, встроенная связь.
 env: {}
 comm: builtin
-frames: 5_040_000 # предварительно, уточняется на этапах 3 и 8
+frames: 5_040_000 # бюджет одиночного запуска marl.train без --frames; бюджеты сетки — configs/grid.yaml
 metrics:
   success_threshold: 0.075  # радиус слушающего VMAS simple_speaker_listener

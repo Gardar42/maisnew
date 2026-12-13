@@ -1,0 +1,11 @@
+{
+  "config": "tag_ippo_n3_none",
+  "seed": 0,
+  "source_run": "results\\stage3g\\runs\\tag_ippo_n3_none_s0",
+  "checkpoint": "checkpoint_20040000.pt",
+  "metric": "catches",
+  "lower_is_better": false,
+  "scores_by_seed": {
+    "0": 27.53
+  }
+}

@@ -29,7 +29,8 @@ import torch  # noqa: E402
 from marl.metrics import spread_positions  # noqa: E402
 from marl.utils import RESULTS_DIR  # noqa: E402
 
-# speaker_listener исключён из отчёта (решение пользователя 2026-12-08); код его разбора оставлен.
+# Анализируется spread learned. speaker_listener вернулся в сетку (dev_notes § 23), но в этот
+# сводный анализ пока не включён: его разбор (symbol_target_counts) есть, цели задаются в TARGETS.
 TARGETS = {"spread": "learned"}
 
 

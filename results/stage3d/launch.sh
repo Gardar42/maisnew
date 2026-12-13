@@ -1,7 +1,7 @@
 #!/bin/bash
 # Этап 3d: spread N=3 сиды 1, 2 (IPPO, MAPPO, MAPPO-AS) + MAPPO-AS сид 0, 30 млн;
 # speaker_listener IPPO/MAPPO сид 0, 20 млн. entropy_coef=0.01, lr=5e-4 (из configs/).
-cd /c/Projects/maisnew
+cd "$(dirname "$0")/../.."  # корень репозитория
 PY=.venv/Scripts/python.exe
 D=results/stage3d
 run_spread() {  # algo seed
